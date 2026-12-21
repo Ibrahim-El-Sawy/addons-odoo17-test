@@ -1,0 +1,4 @@
+<odoo>
+  <menuitem id="real_state_menu_root" name="Real State"/>
+  <menuitem id="property_menu" name="Properties" parent="real_state_menu_root" />
+</odoo>
