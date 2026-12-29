@@ -1,2 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_property,name_property,model_property,,1,1,1,1
+access_owner,name_owner,model_owner,,1,1,1,1
+access_property_line,name_property_line,model_property_line,,1,1,1,1
+access_building,name_building,model_building,,1,1,1,1
+access_property_history,name_property_history,model_property_history,,1,0,0,0
+access_wizard_state,name_wizard_state,model_wizard_state,,1,1,1,1

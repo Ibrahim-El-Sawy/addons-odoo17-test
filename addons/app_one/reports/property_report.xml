@@ -1,0 +1,108 @@
+<odoo>
+  <record id="property_report" model="ir.actions.report">
+    <field name="name">Property Report</field>
+    <field name="model">property</field>
+    <field name="report_type">qweb-html</field>
+    <field name="binding_model_id" ref="model_property" />
+    <field name="binding_type">report</field>
+    <field name="report_name">app_one.property_report_template</field>
+  </record>
+  <template id="property_report_template">
+    <t t-call='web.external_layout'>
+      <t t-call='web.html_container'>
+        <h1 style="font-family: 'PlaywriteAUVICGuides'">Property Report</h1>
+        <t t-foreach='docs' t-as='o'>
+
+          <h3 style="overflow: hidden; width: 100%; margin-bottom: 15px ; margin-top : 5px;">
+                <span style="float: left; line-height: 50px;"> #<t t-esc="o.ref" />
+                </span>
+                <span style="float: right;" t-field="o.ref"
+                        t-options="{
+                        'widget': 'barcode',
+                        'symbology': 'Code128',
+                        'width': 600,
+                        'height': 100,
+                        'humanreadable': 1,
+                        'img_style': 'width:250px;height:50px;'
+                        }" />
+          </h3>
+          <style>
+            h1 {
+              text-align: center;
+              font-color : green ;
+
+            }
+    .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+    }
+    .info-table th {
+        background-color: #fff;
+        color: #000;
+        text-align: center;
+        padding: 10px;
+        font-size: 15px;
+        border: 0.5px solid #2c3e50;
+    }
+    .info-table td {
+        padding: 8px 10px;
+        border: 1px solid #dcdcdc;
+    }
+    .info-table td.label {
+        background-color: #f4f6f8;
+        font-weight: bold;
+        text-align: center;
+        width: 30%;
+        color: #333333;
+    }
+    .info-table td.value {
+        width: 2%;
+    }
+    h3 {
+      display : flex ;
+      
+    }
+          </style>
+
+          <table class="info-table">
+            <thead>
+              <th colspan="4">General Info</th>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label">Name</td>
+                <td>
+                  <t t-esc="o.name" />
+                </td>
+                <td class="label">Postcode</td>
+                <td>
+                  <t t-esc="o.postcode" />
+                </td>
+              </tr>
+            </tbody>
+            <thead>
+              <th colspan="4">Add Info</th>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label">Owner</td>
+                <td>
+                  <t t-esc="o.owner_id.name" />
+                </td>
+                <td class="label">bedrooms</td>
+                <td>
+                  <t t-esc="o.bedrooms" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </t>
+      </t>
+    </t>
+
+  </template>
+</odoo>

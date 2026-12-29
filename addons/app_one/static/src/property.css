@@ -1,0 +1,16 @@
+.background_custom table thead tr th {
+    background-color: palevioletred !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    color: white !important;
+}
+
+.o_form_view .oe_sheet>.oe_title {
+    max-width: 100% !important;
+    width: 100%;
+
+    >h1 {
+        width: 100%;
+        max-width: 100%;
+    }
+}

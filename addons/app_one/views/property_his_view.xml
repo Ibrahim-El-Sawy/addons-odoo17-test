@@ -1,0 +1,42 @@
+<odoo>
+    <record id="property_history_view_tree" model="ir.ui.view">
+        <field name="name">history view</field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id" string='User' />
+                <field name="property_id" string='Property' />
+                <field name="old_state" string='Old State' />
+                <field name='new_state' string="New State" />
+            </tree>
+        </field>
+    </record>
+    <record id="property_history__view_from" model="ir.ui.view">
+        <field name="name">history view</field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="user_id" string='User' readonly="1"
+                            options="{'no_open': True, 'no_create': True}" />
+                        <field name="date_time" string="DateTime" readonly="1" />
+                        <field name="property_id" string='Property' readonly="1" />
+                        <field name="old_state" string='Old State' readonly="1" />
+                        <field name='new_state' string="New State" readonly="1" />
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id='property_history_action_tree_form' model='ir.actions.act_window'>
+        <field name="name">List History</field>
+        <field name="res_model">property.history</field>
+        <field name='view_mode'>tree,form</field>
+    </record>
+    <menuitem id="property_history_menu_items" name="List History"
+        parent="property_history_menu"
+        action='property_history_action_tree_form' />
+</odoo>

@@ -1,4 +1,12 @@
 <odoo>
-  <menuitem id="real_state_menu_root" name="Real State"/>
+  <menuitem 
+  id="real_state_menu_root" 
+  name="Real Estate" 
+  web_icon='app_one,static/description/main_icon.png' />
+
   <menuitem id="property_menu" name="Properties" parent="real_state_menu_root" />
+  <menuitem id="owner_menu" name="Owners" parent="real_state_menu_root" />
+  <menuitem id="building_menu" name="Buildings" parent="real_state_menu_root" />
+  <menuitem id="property_history_menu" name="History" parent="real_state_menu_root"/>
+
 </odoo>
